@@ -41,6 +41,18 @@ L'application repose sur une architecture **100 % côté client** sans serveur i
 * **Tri dynamique et calcul d'écarts :** classement croissant ou décroissant et calcul automatique de l'écart maximal entre la ville la plus exposée et la moins exposée.
 
 ---
+### Limites actuelles et perspectives d'amélioration
+
+Bien que l'application soit pleinement fonctionnelle côté client, plusieurs évolutions techniques sont envisagées pour une future version :
+
+* ---
+* **Protection de la clé API :** Actuellement, la clé `TOKEN_WAQI` est écrite directement dans le code JavaScript visible par le navigateur. L'ajout d'un petit serveur intermédiaire permettrait de la garder secrète.
+* **Mise en mémoire temporaire (cache) :** À chaque rechargement de page, l'application redemande les données à l'API, même si elles n'ont pas encore changé. Garder les résultats en mémoire pendant 15 minutes rendrait le site plus rapide et économiserait les appels à l'API.
+* **Historique sur plusieurs mois :** L'API gratuite ne fournit que les relevés récents sur quelques jours. Enregistrer les mesures chaque jour dans une base de données permettrait d'observer l'évolution de la pollution sur toute une année.
+* **Utilisation hors connexion :** Ajouter un mode hors ligne permettrait de consulter les dernières mesures enregistrées même sans connexion Internet, et d'installer le site comme une application sur mobile.
+* **Ajouter des interactions pour rendre l'experience du navigateur sympathique.
+* **Ajouter une option pour le pollen, c est aussi tres frequent comme allergie.
+---
 
 ## Structure des fichiers
 
@@ -55,16 +67,3 @@ spread-air/
 ├── style.css           # Feuille de style unifiée et responsive
 └── README.md           # Documentation technique du projet
 
----
-
-## Limites actuelles et perspectives d'amélioration
-
-Bien que l'application soit pleinement fonctionnelle côté client, plusieurs évolutions techniques sont envisagées pour une future version :
-
-* ---
-* **Protection de la clé API :** Actuellement, la clé `TOKEN_WAQI` est écrite directement dans le code JavaScript visible par le navigateur. L'ajout d'un petit serveur intermédiaire permettrait de la garder secrète.
-* **Mise en mémoire temporaire (cache) :** À chaque rechargement de page, l'application redemande les données à l'API, même si elles n'ont pas encore changé. Garder les résultats en mémoire pendant 15 minutes rendrait le site plus rapide et économiserait les appels à l'API.
-* **Historique sur plusieurs mois :** L'API gratuite ne fournit que les relevés récents sur quelques jours. Enregistrer les mesures chaque jour dans une base de données permettrait d'observer l'évolution de la pollution sur toute une année.
-* **Utilisation hors connexion :** Ajouter un mode hors ligne permettrait de consulter les dernières mesures enregistrées même sans connexion Internet, et d'installer le site comme une application sur mobile.
-* **Ajouter des interactions pour rendre l'experience du navigateur sympathique.
-* **Ajouter une option pour le pollen, c est aussi tres frequent comme allergie.

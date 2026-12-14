@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spread air — Suivi de la qualité de l'air</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-accueil">
+
+    <!-- Barre supérieure avec le bouton Cœur Favoris déroulant -->
+    <nav class="barre-navigation">
+        <span></span>
+
+        <div class="menu-favoris-conteneur">
+            <button type="button" id="btn-cloche-favoris" class="btn-favoris">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+                <span>Favoris</span>
+                <span id="compteur-favoris" class="badge-compteur">0</span>
+            </button>
+
+            <div id="menu-deroulant-favoris" class="liste-deroulante-favoris">
+                <div class="titre-menu-favoris">Localisations enregistrées</div>
+                <div id="liste-favoris-dropdown"></div>
+                <a href="comparaison.html" id="lien-comparer-menu" class="btn-comparer-menu" style="display:none;">
+                    Comparer les favoris
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Zone centrale -->
+    <main class="conteneur-central">
+        <div class="en-tete-marque">
+            <img src="logo.jpeg" alt="logo" height="60px">
+            <h1>Spread air</h1>
+        </div>
+        <p class="sous-titre">Analyse et suivi de la qualité de l’air en temps réel</p>
+
+        <!-- Boîte de recherche extensible -->
+        <div id="boite-recherche" class="boite-recherche">
+            <div class="onglets-mode">
+                <button type="button" id="tab-ville" class="btn-mode actif">Par nom de ville ou adresse</button>
+                <button type="button" id="tab-coords" class="btn-mode">Par coordonnées GPS</button>
+                <button type="button" id="btn-ma-position" class="btn-mode">Ma position actuelle</button>
+            </div>
+
+            <!-- Recherche par nom de ville -->
+            <div id="panneau-ville">
+                <form id="form-ville" class="formulaire-recherche">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2">
+                        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <input type="text" id="input-ville" placeholder="Rechercher une ville (ex : Paris, Tours)..." autocomplete="off" required>
+                    <button type="submit" id="btn-submit-ville" class="btn-valider" style="display:none;">Rechercher</button>
+                </form>
+                <div id="zone-suggestions"></div>
+            </div>
+
+            <!-- Recherche par coordonnées GPS -->
+            <div id="panneau-coords" class="panneau-cache">
+                <form id="form-coords" class="formulaire-recherche">
+                    <input type="text" inputmode="decimal" id="input-lat" placeholder="Latitude (ex : 47.3900)" required>
+                    <input type="text" inputmode="decimal" id="input-lon" placeholder="Longitude (ex : 0.6889)" required>
+                    <button type="submit" class="btn-valider">Valider</button>
+                </form>
+                <div id="zone-coords"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Informations indicatives dépendant des stations de mesure et des données disponibles.</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

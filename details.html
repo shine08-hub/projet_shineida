@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spread air — Analyse de la qualité de l'air</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="barre-navigation" style="margin-bottom:1.2rem;">
+        <a href="index.html" class="lien-navigation">← Nouvelle recherche</a>
+        <a href="comparaison.html" class="lien-navigation">Comparer mes favoris</a>
+    </nav>
+
+    <main class="conteneur-details">
+
+        <div id="alerte-seuil" class="alerte-erreur" style="display: none;"></div>
+
+        <!-- Synthèse du lieu à gauche + Carte géographique à droite -->
+        <div class="grille-synthese-carte">
+
+            <article class="bloc-synthese-lieu">
+                <div>
+                    <div class="en-tete-synthese">
+                        <span class="etiquette-section">Synthèse atmosphérique</span>
+                        <span id="badge-aqi-principal" class="badge-qualite niveau-inconnu">Chargement...</span>
+                    </div>
+
+                    <h2 id="titre-lieu" class="titre-lieu-principal">Chargement...</h2>
+                    <p id="coords-lieu" class="texte-secondaire"></p>
+
+                    <div id="resume-automatique" class="bloc-texte-synthese"></div>
+                    <div id="recommandations-sante" class="bloc-texte-synthese"></div>
+                </div>
+
+                <div>
+                    <div class="ligne-reglage-seuil">
+                        <label for="input-seuil-aqi"><strong>Seuil d'alerte (AQI) :</strong></label>
+                        <input type="number" id="input-seuil-aqi" value="100" min="1" max="500">
+                        <button type="button" id="btn-sauver-seuil" class="btn-action-secondaire">Appliquer</button>
+                    </div>
+
+                    <div class="groupe-actions-lieu">
+                        <button type="button" id="btn-favori" class="btn-action-secondaire">Ajouter aux favoris</button>
+                        <button type="button" id="btn-suivi-gps" class="btn-action-secondaire">Activer le suivi GPS</button>
+                        <button type="button" id="btn-export-json" class="btn-action-secondaire">Exporter JSON</button>
+                        <button type="button" id="btn-export-csv" class="btn-action-secondaire">Exporter CSV</button>
+                    </div>
+                </div>
+            </article>
+
+            <div class="bloc-carte-droite">
+                <span class="etiquette-section" style="margin-bottom:0.6rem;">Carte des stations de la zone</span>
+                <div id="carte-stations"></div>
+            </div>
+        </div>
+
+        <!-- Filtres : Station concernée par défaut + Polluant -->
+        <section class="carte-blanche" id="zone-filtres">
+            <div class="barre-filtres-grille">
+                <div>
+                    <label for="filtre-station"><strong>Station :</strong></label>
+                    <select id="filtre-station">
+                        <option value="reference">Station concernée</option>
+                        <option value="toutes">Toutes les stations proches</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="filtre-polluant"><strong>Polluant :</strong></label>
+                    <select id="filtre-polluant">
+                        <option value="tous">Tous les polluants</option>
+                        <option value="pm25">Particules fines PM2.5</option>
+                        <option value="pm10">Particules PM10</option>
+                        <option value="no2">Dioxyde d’azote (NO₂)</option>
+                        <option value="so2">Dioxyde de soufre (SO₂)</option>
+                        <option value="o3">Ozone (O₃)</option>
+                        <option value="co">Monoxyde de carbone (CO)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparaison entre deux dates -->
+        <section class="carte-blanche" id="zone-comparaison-dates">
+            <span class="etiquette-section">Historique</span>
+            <h3 style="margin-top:0.3rem;">Comparer la qualité de l'air entre deux dates</h3>
+            <div class="barre-filtres-grille" style="margin-top:0.8rem;">
+                <div>
+                    <label for="date-1">Date 1 :</label>
+                    <select id="date-1"></select>
+                </div>
+                <div>
+                    <label for="date-2">Date 2 :</label>
+                    <select id="date-2"></select>
+                </div>
+            </div>
+            <div id="resultat-comparaison-dates" style="margin-top:1rem;"></div>
+        </section>
+
+        <!-- Relevés détaillés et graphiques -->
+        <section id="zone-stations">
+            <p id="statut-api" class="statut-chargement">Chargement des mesures et graphiques...</p>
+            <div id="liste-stations"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Informations indicatives dépendant des stations de mesure et des données disponibles.</p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="details.js"></script>
+</body>
+</html>

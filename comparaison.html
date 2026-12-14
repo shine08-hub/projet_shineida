@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spread air — Comparaison des favoris</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="barre-navigation" style="margin-bottom:1.2rem;">
+        <a href="details.html" class="lien-navigation">← Retour</a>
+        <span></span>
+    </nav>
+
+    <header style="text-align:center; margin-bottom:1.2rem;">
+        <h1 style="font-size:2.4rem;">Comparaison des favoris</h1>
+        <p class="sous-titre">Faites défiler les cartes pour comparer les niveaux de pollution</p>
+    </header>
+
+    <main class="conteneur-details">
+        <section class="carte-blanche" id="controls-comparaison">
+            <div class="barre-filtres-grille" style="justify-content:center;">
+                <div>
+                    <label for="polluant-compare"><strong>Polluant :</strong></label>
+                    <select id="polluant-compare">
+                        <option value="aqi">Indice global (AQI)</option>
+                        <option value="pm25">Particules fines PM2.5</option>
+                        <option value="pm10">Particules PM10</option>
+                        <option value="no2">Dioxyde d’azote (NO₂)</option>
+                        <option value="so2">Dioxyde de soufre (SO₂)</option>
+                        <option value="o3">Ozone (O₃)</option>
+                        <option value="co">Monoxyde de carbone (CO)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="ordre-tri"><strong>Classement :</strong></label>
+                    <select id="ordre-tri">
+                        <option value="desc">Du plus pollué au moins pollué</option>
+                        <option value="asc">Du moins pollué au plus pollué</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="carte-blanche" id="zone-comparaison" style="text-align:center;">
+            <p id="statut-compare" class="texte-secondaire">Chargement de vos localisations favorites...</p>
+            <div id="resume-ecarts"></div>
+
+            <div class="carrousel-conteneur" id="coverflow-zone">
+                <div class="carrousel-piste" id="coverflow-piste"></div>
+
+                <div class="barre-navigation-carrousel">
+                    <button type="button" class="btn-nav-carrousel" id="btn-prev">‹</button>
+                    <div class="points-pagination" id="points-pagination"></div>
+                    <button type="button" class="btn-nav-carrousel" id="btn-next">›</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Informations indicatives dépendant des stations de mesure et des données disponibles.</p>
+    </footer>
+
+    <script src="comparaison.js"></script>
+</body>
+</html>
